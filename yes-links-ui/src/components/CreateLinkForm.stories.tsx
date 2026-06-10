@@ -30,7 +30,7 @@ export const ValidationErrors: Story = {
     onSubmit: async () => {},
     isSubmitting: false,
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement)
     const urlInput = canvas.getByLabelText(/url de destino/i)
     await userEvent.type(urlInput, 'not-a-url')
@@ -45,7 +45,7 @@ export const TagInteraction: Story = {
     onSubmit: async () => {},
     isSubmitting: false,
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement }: { canvasElement: HTMLElement }) => {
     const canvas = within(canvasElement)
     const tagInput = canvas.getByRole('textbox', { name: /etiquetas|añadir/i })
     await userEvent.type(tagInput, 'promo')
