@@ -1,3 +1,5 @@
+@import "@yesbpo/ui/tokens/primitives";
+@import "@yesbpo/ui/tokens/default";
 @import "tailwindcss";
 @source "../**/*.{ts,tsx}";
 
@@ -5,39 +7,39 @@
   /* Colors Mapping */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: var(--yes-primary);
-  --color-primary-foreground: var(--yes-primary-foreground);
-  --color-secondary: var(--yes-secondary);
-  --color-secondary-foreground: var(--yes-secondary-foreground);
-  --color-destructive: var(--yes-destructive);
-  --color-warning: var(--yes-warning);
-  --color-info: var(--yes-info);
-  --color-success: var(--yes-success);
-  --color-muted: var(--yes-muted);
-  --color-muted-foreground: var(--yes-muted-foreground);
-  --color-accent: var(--yes-accent);
-  --color-accent-foreground: var(--yes-accent-foreground);
-  
+  --color-primary: var(--yl-primary);
+  --color-primary-foreground: var(--yl-primary-foreground);
+  --color-secondary: var(--yl-secondary);
+  --color-secondary-foreground: var(--yl-secondary-foreground);
+  --color-destructive: var(--yl-destructive);
+  --color-warning: var(--yl-warning);
+  --color-info: var(--yl-info);
+  --color-success: var(--yl-success);
+  --color-muted: var(--yl-muted);
+  --color-muted-foreground: var(--yl-muted-foreground);
+  --color-accent: var(--yl-accent);
+  --color-accent-foreground: var(--yl-accent-foreground);
+
   /* Geometry & Grid */
-  --spacing-xs: var(--yes-spacing-xs);
-  --spacing-sm: var(--yes-spacing-sm);
-  --spacing-md: var(--yes-spacing-md);
-  --spacing-lg: var(--yes-spacing-lg);
-  --spacing-xl: var(--yes-spacing-xl);
-  
+  --spacing-xs: var(--yl-spacing-xs);
+  --spacing-sm: var(--yl-spacing-sm);
+  --spacing-md: var(--yl-spacing-md);
+  --spacing-lg: var(--yl-spacing-lg);
+  --spacing-xl: var(--yl-spacing-xl);
+
   /* Shadows - Figma Fidelity: Soft & Diffuse */
   --shadow-sm: 0 1px 4px rgba(24, 24, 27, 0.04);
   --shadow-md: 0 6px 18px rgba(24, 24, 27, 0.045);
   --shadow-lg: 0 18px 40px rgba(24, 24, 27, 0.08);
-  --shadow-glow: 0 0 24px rgba(79, 70, 229, 0.15);
-  
+  --shadow-glow: 0 0 24px rgba(43, 82, 160, 0.15);
+
   /* Radii */
-  --radius-lg: var(--yes-radius);
-  --radius-md: calc(var(--yes-radius) - 2px);
-  --radius-sm: calc(var(--yes-radius) - 4px);
-  
+  --radius-lg: var(--yl-radius);
+  --radius-md: calc(var(--yl-radius) - 2px);
+  --radius-sm: calc(var(--yl-radius) - 4px);
+
   /* Typography */
-  --font-sans: var(--font-yes-sans);
+  --font-sans: var(--font-yl-sans);
   --font-mono: 'JetBrains Mono', monospace;
   --letter-spacing-tight: -0.02em;
 }
@@ -45,78 +47,83 @@
 @layer base {
   .yes-link-root {
     /* 8px Grid Base */
-    --yes-grid-unit: 8px;
-    --yes-spacing-xs: 8px;
-    --yes-spacing-sm: 16px;
-    --yes-spacing-md: 24px;
-    --yes-spacing-lg: 32px;
-    --yes-spacing-xl: 48px;
+    --yl-grid-unit: 8px;
+    --yl-spacing-xs: 8px;
+    --yl-spacing-sm: 16px;
+    --yl-spacing-md: 24px;
+    --yl-spacing-lg: 32px;
+    --yl-spacing-xl: 48px;
 
     /* Corporate Surface Palette */
-    --yes-surface-primary: #ffffff;
-    --yes-surface-secondary: #fafafa;
-    --yes-surface-tertiary: #f4f4f5;
-    --yes-surface-glass: rgba(255, 255, 255, 0.7);
-    --yes-border-subtle: #e8e8ee;
-    --yes-border-medium: #ddddE5;
-    --yes-border-glow: rgba(79, 70, 229, 0.18);
-    
+    --yl-surface-primary: #ffffff;
+    --yl-surface-secondary: #fafafa;
+    --yl-surface-tertiary: #f4f4f5;
+    --yl-surface-glass: rgba(255, 255, 255, 0.7);
+    --yl-border-subtle: #e8e8ee;
+    --yl-border-medium: #ddddE5;
+    --yl-border-glow: rgba(43, 82, 160, 0.18);
+
     /* Text */
-    --yes-text-primary: #18181b;
-    --yes-text-secondary: #71717a;
-    --yes-text-tertiary: #a1a1aa;
-    --yes-text-on-accent: #ffffff;
-    
-    /* Semantic Colors */
-    --yes-primary: #4f46e5;
-    --yes-primary-foreground: #ffffff;
-    --yes-secondary: #f4f4f5;
-    --yes-secondary-foreground: #18181b;
-    --yes-destructive: #ef4444;
-    --yes-warning: #f59e0b;
-    --yes-info: #3b82f6;
-    --yes-success: #22c55e;
-    --yes-success-light: #ecfdf3;
-    --yes-muted: #f4f4f5;
-    --yes-muted-foreground: #71717a;
-    --yes-accent: #eef2ff;
-    --yes-accent-foreground: #4f46e5;
-    --yes-accent-primary: var(--yes-primary);
-    --yes-accent-hover: #4338ca;
-    --yes-accent-light: #eef2ff;
-    --yes-error: var(--yes-destructive);
-    --yes-error-light: #fef2f2;
-    --yes-chart-primary: var(--yes-primary);
-    
-    --yes-radius: 0.5rem;
-    --font-yes-sans: 'Inter', sans-serif;
-    
+    --yl-text-primary: #18181b;
+    --yl-text-secondary: #71717a;
+    --yl-text-tertiary: #a1a1aa;
+    --yl-text-on-accent: #ffffff;
+
+    /* Semantic Colors — brand primary corrected to YES BPO blue (D-001) */
+    --yl-primary: #2B52A0;
+    --yl-primary-foreground: #ffffff;
+    --yl-secondary: #f4f4f5;
+    --yl-secondary-foreground: #18181b;
+    --yl-destructive: #ef4444;
+    --yl-warning: #f59e0b;
+    --yl-info: #3b82f6;
+    --yl-success: #22c55e;
+    --yl-success-light: #ecfdf3;
+    --yl-muted: #f4f4f5;
+    --yl-muted-foreground: #71717a;
+    --yl-accent: #eef2ff;
+    --yl-accent-foreground: #2B52A0;
+    --yl-accent-primary: var(--yl-primary);
+    --yl-accent-hover: #1e3d7a;
+    --yl-accent-light: #eef2ff;
+    --yl-error: var(--yl-destructive);
+    --yl-error-light: #fef2f2;
+    --yl-chart-primary: var(--yl-primary);
+
+    /* Elevation / Shadows */
+    --yl-shadow-sm: 0 1px 4px rgba(24, 24, 27, 0.04);
+    --yl-shadow-md: 0 6px 18px rgba(24, 24, 27, 0.045);
+    --yl-shadow-lg: 0 18px 40px rgba(24, 24, 27, 0.08);
+
+    --yl-radius: 0.5rem;
+    --font-yl-sans: 'Inter', sans-serif;
+
     /* Global Overrides */
-    --background: var(--yes-surface-primary);
-    --foreground: var(--yes-text-primary);
+    --background: var(--yl-surface-primary);
+    --foreground: var(--yl-text-primary);
 
     background: var(--background);
     color: var(--foreground);
-    font-family: var(--font-yes-sans);
+    font-family: var(--font-yl-sans);
     -webkit-font-smoothing: antialiased;
     letter-spacing: var(--letter-spacing-tight);
   }
 
   .dark .yes-link-root {
-    --yes-surface-primary: #09090b;
-    --yes-surface-secondary: #18181b;
-    --yes-surface-tertiary: #27272a;
-    --yes-surface-glass: rgba(39, 39, 42, 0.7);
-    
-    --yes-text-primary: #fafafa;
-    --yes-text-secondary: #a1a1aa;
-    --yes-text-tertiary: #71717a;
-    
-    --yes-primary: #6366f1;
-    --yes-accent: #27272a;
-    --yes-accent-foreground: #ffffff;
-    
-    --background: var(--yes-surface-primary);
-    --foreground: var(--yes-text-primary);
+    --yl-surface-primary: #09090b;
+    --yl-surface-secondary: #18181b;
+    --yl-surface-tertiary: #27272a;
+    --yl-surface-glass: rgba(39, 39, 42, 0.7);
+
+    --yl-text-primary: #fafafa;
+    --yl-text-secondary: #a1a1aa;
+    --yl-text-tertiary: #71717a;
+
+    --yl-primary: #4d7cc8;
+    --yl-accent: #27272a;
+    --yl-accent-foreground: #ffffff;
+
+    --background: var(--yl-surface-primary);
+    --foreground: var(--yl-text-primary);
   }
 }
