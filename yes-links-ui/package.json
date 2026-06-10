@@ -21,7 +21,7 @@
     "@opentelemetry/sdk-trace-base": "^2.6.0",
     "@opentelemetry/sdk-trace-web": "^2.6.0",
     "@opentelemetry/semantic-conventions": "^1.40.0",
-    "@yesbpo/ui": "^1.2.0",
+    "@yesbpo/ui": "file:../../yes-ui",
     "clsx": "^2.1.1",
     "lucide-react": "^1.17.0",
     "pino": "^10.3.1",
