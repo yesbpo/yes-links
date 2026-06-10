@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useMemo, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link2, Plus } from 'lucide-react'
-import { CreateLinkOverlay } from '@/components/CreateLinkOverlay'
+import { CreateLinkOverlay, type CreateLinkPayload } from '@/components/CreateLinkOverlay'
 import { FilterBar } from '@/components/FilterBar'
 import { LinkList } from '@/components/LinkList'
 import { type Link } from '@/components/LinkCard'
@@ -65,18 +65,49 @@ const defaultLinks: Link[] = [
   },
 ]
 
+export interface ActiveLinksDataSource {
+  loadLinks: (input: { filters: { search: string; campaign: string; tags: string } }) => Promise<{ items: Link[]; total?: number }>
+  createLink?: (payload: CreateLinkPayload) => Promise<void>
+}
+
 export interface ActiveLinksPageProps {
+  dataSource?: ActiveLinksDataSource
   links?: Link[]
   defaultOverlayOpen?: boolean
 }
 
 export const ActiveLinksPage: React.FC<ActiveLinksPageProps> = ({
-  links = defaultLinks,
+  dataSource,
+  links: staticLinks,
   defaultOverlayOpen = false,
 }) => {
   const [filters, setFilters] = useState({ search: '', campaign: '', tags: '' })
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('list')
   const [isCreateOpen, setIsCreateOpen] = useState(defaultOverlayOpen)
+  const [asyncLinks, setAsyncLinks] = useState<Link[]>([])
+  const [loadState, setLoadState] = useState<'idle' | 'loading' | 'success' | 'error'>(
+    dataSource ? 'loading' : 'idle'
+  )
+
+  const fetchLinks = useCallback(async () => {
+    if (!dataSource) return
+    setLoadState('loading')
+    try {
+      const result = await dataSource.loadLinks({ filters })
+      setAsyncLinks(result.items)
+      setLoadState('success')
+    } catch {
+      setLoadState('error')
+    }
+  }, [dataSource, filters])
+
+  useEffect(() => {
+    if (dataSource) {
+      fetchLinks()
+    }
+  }, [dataSource, fetchLinks])
+
+  const links = dataSource ? asyncLinks : (staticLinks ?? defaultLinks)
 
   const campaigns = Array.from(new Set(links.map((link) => link.campaign || '').filter(Boolean)))
   const tags = Array.from(new Set(links.flatMap((link) => link.tags || [])))
@@ -113,20 +144,20 @@ export const ActiveLinksPage: React.FC<ActiveLinksPageProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--yes-surface-tertiary)]"
-              style={{ border: '1px solid var(--yes-border-subtle)' }}
+              className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--yl-surface-tertiary)]"
+              style={{ border: '1px solid var(--yl-border-subtle)' }}
             >
-              <Link2 className="h-5 w-5 text-[var(--yes-accent-primary)]" />
+              <Link2 className="h-5 w-5 text-[var(--yl-accent-primary)]" />
             </div>
             <div>
               <h1
-                className="text-[34px] font-semibold text-[var(--yes-text-primary)]"
+                className="text-[34px] font-semibold text-[var(--yl-text-primary)]"
                 style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
               >
                 Enlaces Activos
               </h1>
               <p
-                className="text-sm text-[var(--yes-text-secondary)]"
+                className="text-sm text-[var(--yl-text-secondary)]"
                 style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
               >
                 {filteredLinks.length} enlaces • {totalClicks.toLocaleString()} clics totales
@@ -138,9 +169,9 @@ export const ActiveLinksPage: React.FC<ActiveLinksPageProps> = ({
             onClick={() => setIsCreateOpen(true)}
             className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors"
             style={{
-              background: 'var(--yes-accent-primary)',
-              border: '1px solid var(--yes-border-subtle)',
-              boxShadow: 'var(--yes-shadow-md)',
+              background: 'var(--yl-accent-primary)',
+              border: '1px solid var(--yl-border-subtle)',
+              boxShadow: 'var(--yl-shadow-md)',
               letterSpacing: 'var(--letter-spacing-tight)',
             }}
           >
@@ -159,16 +190,35 @@ export const ActiveLinksPage: React.FC<ActiveLinksPageProps> = ({
         />
 
         <div
-          className="text-sm text-[var(--yes-text-secondary)]"
+          className="text-sm text-[var(--yl-text-secondary)]"
           style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
         >
           Mostrando {filteredLinks.length} de {links.length} enlaces
         </div>
 
+        {dataSource && loadState === 'loading' && (
+          <div data-testid="links-loading">Cargando...</div>
+        )}
+
+        {dataSource && loadState === 'error' && (
+          <div data-testid="links-error">Error al cargar los enlaces.</div>
+        )}
+
         <LinkList state="success" links={filteredLinks} viewMode={viewMode} />
       </div>
 
-      <CreateLinkOverlay isOpen={isCreateOpen} onClose={() => setIsCreateOpen(false)} />
+      <CreateLinkOverlay
+        isOpen={isCreateOpen}
+        onClose={() => setIsCreateOpen(false)}
+        onSubmit={
+          dataSource?.createLink
+            ? async (payload) => {
+                await dataSource.createLink!(payload)
+                await fetchLinks()
+              }
+            : undefined
+        }
+      />
     </YesLinksShell>
   )
 }
