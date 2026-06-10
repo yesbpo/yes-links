@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "timestamp": "2026-06-10T18:59:05Z",
+  "phase": null,
+  "phase_name": "yes-links-ui → @yesbpo/ui migration completion",
+  "phase_dir": null,
+  "plan": null,
+  "task": 2,
+  "total_tasks": 5,
+  "status": "paused",
+  "plan_file": "yes-links/docs/superpowers/plans/2026-06-10-yes-ui-migration.md",
+  "working_directory": "yes-links/yes-links-ui",
+  "completed_tasks": [
+    {
+      "id": 1,
+      "name": "Fix infra — transpilePackages + CSS tokens",
+      "status": "done",
+      "commits": ["b1f493f", "7de4b92", "c94ff9d"],
+      "notes": "Fixed transpilePackages '@yes/ui'→'@yesbpo/ui', added token imports to globals.css, fixed layout.tsx stale refs, cleaned vitest inline array"
+    },
+    {
+      "id": 2,
+      "name": "Migrate CreateLinkForm → yes-ui Input + Button + TagInput",
+      "status": "done",
+      "commits": ["54ac923", "e9ec5b0", "bcdcd92"],
+      "notes": "7/7 unit tests GREEN (RED→GREEN TDD confirmed). Playwright E2E 3/3 pass. Story renamed Legacy→Links with play functions. TagInput wiring test added. canvasElement typed. E2E uses beforeEach pattern."
+    }
+  ],
+  "remaining_tasks": [
+    {
+      "id": 3,
+      "name": "Migrate TagInput chips → yes-ui Badge variant=blue",
+      "status": "not_started",
+      "files": ["src/components/TagInput/TagInput.tsx", "src/components/TagInput/TagInput.test.tsx", "tests/ui/tag-input.spec.ts"]
+    },
+    {
+      "id": 4,
+      "name": "Migrate BulkUpload loading → yes-ui Spinner",
+      "status": "not_started",
+      "files": ["src/components/BulkUpload.tsx", "src/components/BulkUpload.test.tsx", "tests/ui/bulk-upload.spec.ts"]
+    },
+    {
+      "id": 5,
+      "name": "Full validation suite",
+      "status": "not_started",
+      "description": "npx vitest run + npx playwright test + npm run build + Storybook visual check"
+    }
+  ],
+  "blockers": [
+    {
+      "description": "vitest.config.mts MUST exist — deleting it breaks test runner (ERR_REQUIRE_ESM on Node 22 + vite@7)",
+      "type": "technical",
+      "workaround": "Keep vitest.config.mts. Do NOT delete it. The .mts extension forces ESM loading of the config.",
+      "severity": "blocking"
+    },
+    {
+      "description": "jsdom pinned to ^25.0.0 in package.json to avoid @exodus/bytes ESM-only transitive dep breaking vitest CJS forks pool",
+      "type": "technical",
+      "workaround": "Do NOT revert jsdom pin. It is in package.json pnpm overrides + pnpm-lock.yaml.",
+      "severity": "blocking"
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "Removed type='url' from yes-ui Input in CreateLinkForm",
+      "rationale": "HTML5 constraint validation blocks jsdom form submit before RHF handleSubmit runs; zod handles URL validation"
+    },
+    {
+      "decision": "Button spy test uses undefined as second arg (not expect.anything())",
+      "rationale": "yes-ui Button is not forwardRef — React passes undefined as second arg to the component function"
+    },
+    {
+      "decision": "vitest.config.mts pool: 'forks' — only this property, NOT forks: { execArgv: [...] }",
+      "rationale": "forks: {} is NOT a valid top-level test property in vitest InlineConfig — causes TS errors and may break config loading"
+    },
+    {
+      "decision": "E2E tag input locator uses getByPlaceholder not getByLabel",
+      "rationale": "TagInput uses hideLabel on yes-ui Input — label is sr-only; placeholder is more robust"
+    }
+  ],
+  "uncommitted_files": ["yes-links-ui/vitest.config.mts"],
+  "next_action": "Run: npx vitest run src/components/TagInput/TagInput.test.tsx to confirm baseline. Then add RED Badge spy test per Task 3 in plan.",
+  "context_notes": "Context exhausted mid-Task-2 review cycle. Task 2 is fully done (all fixes applied, all reviews passed). Resume at Task 3. The plan is fully specified with exact code."
+}
