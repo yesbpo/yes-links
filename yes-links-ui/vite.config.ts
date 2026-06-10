@@ -20,11 +20,12 @@ export default defineConfig({
       fileName: (format) => `yes-links-ui.${format === 'es' ? 'js' : 'umd.cjs'}`,
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'next'],
+      external: ['react', 'react-dom', 'next', '@yesbpo/ui'],
       output: {
         globals: {
           react: 'React',
           'react-dom': 'ReactDOM',
+          '@yesbpo/ui': 'YesBPOUI',
         },
       },
     },

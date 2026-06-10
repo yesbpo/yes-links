@@ -1,5 +1,5 @@
 import React from 'react'
-import { i18n } from '@/lib/i18n'
+import { Widget } from '@yesbpo/ui'
 
 type State = 'idle' | 'loading' | 'success' | 'error'
 
@@ -14,12 +14,8 @@ interface ClicksChartProps {
 }
 
 export const ClicksChart: React.FC<ClicksChartProps> = ({ state, data }) => {
-  const t = i18n.analytics
-
   return (
-    <div className="rounded-xl border border-muted bg-background p-6 shadow-sm">
-      <h3 className="mb-4 text-sm font-medium text-muted-foreground">{t.clicksOverTime}</h3>
-      
+    <Widget title="Clics por Período">
       {state === 'loading' ? (
         <div 
           data-testid="chart-loading"
@@ -27,7 +23,7 @@ export const ClicksChart: React.FC<ClicksChartProps> = ({ state, data }) => {
         />
       ) : data.length === 0 ? (
         <div className="flex h-[150px] items-center justify-center rounded-lg border border-dashed border-muted">
-          <p className="text-xs text-muted-foreground">{t.noData}</p>
+          <p className="text-xs text-muted-foreground">No hay datos de clics disponibles para este periodo.</p>
         </div>
       ) : (
         <>
@@ -46,7 +42,7 @@ export const ClicksChart: React.FC<ClicksChartProps> = ({ state, data }) => {
           </div>
         </>
       )}
-    </div>
+    </Widget>
   )
 }
 

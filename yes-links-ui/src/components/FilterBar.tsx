@@ -1,13 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Search, List, LayoutGrid, ChevronDown, Tag, Filter, X } from 'lucide-react';
-import { clsx, type ClassValue } from 'clsx';
-import { twMerge } from 'tailwind-merge';
-
-function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
+import { List, LayoutGrid, Tag, Filter, X } from 'lucide-react';
+import { Toolbar } from '@yesbpo/ui';
 
 interface FilterBarProps {
   campaigns: string[];
@@ -33,11 +28,11 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   const [search, setSearch] = useState('');
   const [selectedCampaign, setSelectedCampaign] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  
+
   const [showTagsDropdown, setShowTagsDropdown] = useState(false);
   const [showCampaignsDropdown, setShowCampaignsDropdown] = useState(false);
 
-  // Debounce search
+  // Debounce search and filter changes
   const firstRender = useRef(true);
   useEffect(() => {
     if (firstRender.current) {
@@ -57,7 +52,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
   }, [search, selectedCampaign, selectedTags, onFilterChange]);
 
   const toggleTag = (tag: string) => {
-    setSelectedTags(prev => 
+    setSelectedTags(prev =>
       prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
     );
   };
@@ -70,116 +65,140 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
   const hasActiveFilters = search || selectedCampaign || selectedTags.length > 0;
 
-  return (
-    <div
-      className="yes-link-root sticky top-0 z-30 rounded-[18px] p-4 backdrop-blur-md"
-      style={{
-        background: 'var(--yes-surface-glass)',
-        border: '1px solid var(--yes-border-subtle)',
-        boxShadow: 'var(--yes-shadow-md)',
-      }}
-    >
-      <div className="flex flex-col items-center gap-4 md:flex-row">
-        {/* Search Input */}
-        <div className="relative w-full flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--yes-text-tertiary)]" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar enlaces, URLs, campañas..."
-            className="w-full rounded-xl bg-[var(--yes-surface-primary)] px-4 py-2.5 pl-10 text-sm text-[var(--yes-text-primary)] outline-none transition-all focus:ring-2"
-            style={{
-              border: '1px solid var(--yes-border-subtle)',
-              letterSpacing: 'var(--letter-spacing-tight)',
-            }}
-          />
-        </div>
-
-        {showTagsFilter && (
-        <div className="relative w-full md:w-auto">
+  // Filter buttons rendered in the actions slot of Toolbar
+  const filterActions = (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--yes-space-2)', flexWrap: 'wrap' }}>
+      {/* Tags filter */}
+      {showTagsFilter && (
+        <div style={{ position: 'relative' }}>
           <button
+            type="button"
             onClick={() => {
               setShowTagsDropdown(!showTagsDropdown);
               setShowCampaignsDropdown(false);
             }}
-            className={cn(
-              "flex w-full items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-sm tracking-tight transition-all md:w-auto",
-              selectedTags.length > 0 
-                ? "text-[var(--yes-accent-primary)]" 
-                : "text-[var(--yes-text-primary)] hover:bg-[var(--yes-surface-tertiary)]"
-            )}
+            aria-expanded={showTagsDropdown}
             style={{
-              background: 'var(--yes-surface-primary)',
-              border:
-                selectedTags.length > 0
-                  ? '1px solid var(--yes-accent-primary)'
-                  : '1px solid var(--yes-border-subtle)',
-              letterSpacing: 'var(--letter-spacing-tight)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'var(--yes-space-1)',
+              height: 'var(--yes-size-height-sm)',
+              padding: '0 var(--yes-space-3)',
+              borderRadius: 'var(--yes-radius-btn)',
+              border: selectedTags.length > 0
+                ? '1px solid var(--yes-color-primary)'
+                : '1px solid var(--yes-color-border)',
+              background: 'var(--yes-color-surface)',
+              fontFamily: 'var(--yes-font-sans)',
+              fontSize: 'var(--yes-text-sm)',
+              fontWeight: 600,
+              color: selectedTags.length > 0
+                ? 'var(--yes-color-primary)'
+                : 'var(--yes-color-text)',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
             }}
           >
-            <div className="flex items-center gap-2">
-              <Tag className="h-4 w-4" />
-              <span>Tags</span>
-              {selectedTags.length > 0 && (
-                <span
-                  className="flex h-[18px] min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-bold text-white"
-                  style={{ background: 'var(--yes-accent-primary)' }}
-                >
-                  {selectedTags.length}
-                </span>
-              )}
-            </div>
-            <ChevronDown className={cn("h-4 w-4 text-[var(--yes-text-tertiary)] transition-transform", showTagsDropdown && "rotate-180")} />
+            <Tag size={14} />
+            <span>Tags</span>
+            {selectedTags.length > 0 && (
+              <span
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  width: 16,
+                  height: 16,
+                  borderRadius: 'var(--yes-radius-badge)',
+                  background: 'var(--yes-color-primary)',
+                  color: 'var(--yes-primitive-white)',
+                  fontSize: 'var(--yes-text-xs)',
+                  fontWeight: 700,
+                }}
+              >
+                {selectedTags.length}
+              </span>
+            )}
           </button>
 
           {showTagsDropdown && (
             <>
-              <div className="fixed inset-0 z-40" onClick={() => setShowTagsDropdown(false)} />
               <div
-                className="absolute right-0 top-full z-50 mt-2 w-64 rounded-[18px] bg-[var(--yes-surface-primary)] p-3 shadow-xl animate-in fade-in zoom-in-95 duration-150"
+                style={{ position: 'fixed', inset: 0, zIndex: 40 }}
+                onClick={() => setShowTagsDropdown(false)}
+              />
+              <div
                 style={{
-                  border: '1px solid var(--yes-border-medium)',
-                  boxShadow: 'var(--yes-shadow-lg)',
+                  position: 'absolute',
+                  right: 0,
+                  top: 'calc(100% + 4px)',
+                  zIndex: 50,
+                  minWidth: 200,
+                  background: 'var(--yes-color-surface)',
+                  border: '1px solid var(--yes-color-border)',
+                  borderRadius: 'var(--yes-radius-card)',
+                  padding: 'var(--yes-space-2)',
+                  boxShadow: 'var(--yes-shadow-md)',
                 }}
               >
-                <div className="mb-2 px-2 text-[10px] font-bold uppercase tracking-widest text-[var(--yes-text-tertiary)]">
+                <div
+                  style={{
+                    paddingBottom: 'var(--yes-space-1)',
+                    marginBottom: 'var(--yes-space-1)',
+                    fontSize: 'var(--yes-text-xs)',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    color: 'var(--yes-color-text-muted)',
+                  }}
+                >
                   Filtrar por Etiquetas
                 </div>
-                <div className="custom-scrollbar max-h-60 space-y-0.5 overflow-y-auto">
-                  {availableTags.map((tag) => (
-                    <button
-                      key={tag}
-                      onClick={() => toggleTag(tag)}
-                      className="flex w-full items-center justify-between rounded-sm px-3 py-2 text-left transition-colors hover:bg-muted"
-                    >
-                      <span
-                        className="text-sm tracking-tight text-[var(--yes-text-primary)]"
-                        style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
-                      >
-                        {tag}
-                      </span>
-                      {selectedTags.includes(tag) && (
-                        <div
-                          className="flex h-4 w-4 items-center justify-center rounded-sm"
-                          style={{ background: 'var(--yes-accent-primary)' }}
-                        >
-                          <svg className="h-3 w-3 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={4}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
-                        </div>
-                      )}
-                    </button>
-                  ))}
-                </div>
+                {availableTags.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => toggleTag(tag)}
+                    style={{
+                      display: 'flex',
+                      width: '100%',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: 'var(--yes-space-1-5) var(--yes-space-2)',
+                      border: 'none',
+                      background: 'transparent',
+                      borderRadius: 'var(--yes-radius-btn)',
+                      fontFamily: 'var(--yes-font-sans)',
+                      fontSize: 'var(--yes-text-sm)',
+                      color: 'var(--yes-color-text)',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                    }}
+                  >
+                    {tag}
+                    {selectedTags.includes(tag) && (
+                      <span style={{ color: 'var(--yes-color-primary)', fontSize: 'var(--yes-text-xs)' }}>✓</span>
+                    )}
+                  </button>
+                ))}
                 {selectedTags.length > 0 && (
                   <button
+                    type="button"
                     onClick={() => setSelectedTags([])}
-                    className="mt-2 w-full rounded-sm px-3 py-2 pt-3 text-xs font-bold tracking-tight transition-colors hover:bg-[var(--yes-accent-light)]"
                     style={{
-                      borderTop: '1px solid var(--yes-border-subtle)',
-                      color: 'var(--yes-accent-primary)',
-                      letterSpacing: 'var(--letter-spacing-tight)',
+                      display: 'block',
+                      width: '100%',
+                      padding: 'var(--yes-space-1-5) var(--yes-space-2)',
+                      marginTop: 'var(--yes-space-1)',
+                      borderTop: '1px solid var(--yes-color-border-faint)',
+                      border: 'none',
+                      background: 'transparent',
+                      fontFamily: 'var(--yes-font-sans)',
+                      fontSize: 'var(--yes-text-sm)',
+                      fontWeight: 600,
+                      color: 'var(--yes-color-primary)',
+                      cursor: 'pointer',
+                      textAlign: 'left',
                     }}
                   >
                     Limpiar Etiquetas
@@ -189,160 +208,237 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             </>
           )}
         </div>
-        )}
+      )}
 
-        {showCampaignFilter && (
-        <div className="relative w-full md:w-auto">
+      {/* Campaign filter */}
+      {showCampaignFilter && (
+        <div style={{ position: 'relative' }}>
           <button
+            type="button"
             onClick={() => {
               setShowCampaignsDropdown(!showCampaignsDropdown);
               setShowTagsDropdown(false);
             }}
-            className={cn(
-              "flex w-full items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-sm tracking-tight transition-all md:w-auto",
-              selectedCampaign 
-                ? "text-[var(--yes-accent-primary)]" 
-                : "text-[var(--yes-text-primary)] hover:bg-[var(--yes-surface-tertiary)]"
-            )}
+            aria-expanded={showCampaignsDropdown}
             style={{
-              background: 'var(--yes-surface-primary)',
-              border:
-                selectedCampaign
-                  ? '1px solid var(--yes-accent-primary)'
-                  : '1px solid var(--yes-border-subtle)',
-              letterSpacing: 'var(--letter-spacing-tight)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'var(--yes-space-1)',
+              height: 'var(--yes-size-height-sm)',
+              padding: '0 var(--yes-space-3)',
+              borderRadius: 'var(--yes-radius-btn)',
+              border: selectedCampaign
+                ? '1px solid var(--yes-color-primary)'
+                : '1px solid var(--yes-color-border)',
+              background: 'var(--yes-color-surface)',
+              fontFamily: 'var(--yes-font-sans)',
+              fontSize: 'var(--yes-text-sm)',
+              fontWeight: 600,
+              color: selectedCampaign
+                ? 'var(--yes-color-primary)'
+                : 'var(--yes-color-text)',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+              maxWidth: 180,
             }}
           >
-            <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4" />
-              <span className="max-w-[120px] truncate">
-                {selectedCampaign || 'Campaña'}
-              </span>
-            </div>
-            <ChevronDown className={cn("h-4 w-4 text-[var(--yes-text-tertiary)] transition-transform", showCampaignsDropdown && "rotate-180")} />
+            <Filter size={14} />
+            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              {selectedCampaign || 'Campaña'}
+            </span>
           </button>
 
           {showCampaignsDropdown && (
             <>
-              <div className="fixed inset-0 z-40" onClick={() => setShowCampaignsDropdown(false)} />
               <div
-                className="absolute right-0 top-full z-50 mt-2 w-80 rounded-[18px] bg-[var(--yes-surface-primary)] p-3 shadow-xl animate-in fade-in zoom-in-95 duration-150"
+                style={{ position: 'fixed', inset: 0, zIndex: 40 }}
+                onClick={() => setShowCampaignsDropdown(false)}
+              />
+              <div
                 style={{
-                  border: '1px solid var(--yes-border-medium)',
-                  boxShadow: 'var(--yes-shadow-lg)',
+                  position: 'absolute',
+                  right: 0,
+                  top: 'calc(100% + 4px)',
+                  zIndex: 50,
+                  minWidth: 240,
+                  background: 'var(--yes-color-surface)',
+                  border: '1px solid var(--yes-color-border)',
+                  borderRadius: 'var(--yes-radius-card)',
+                  padding: 'var(--yes-space-2)',
+                  boxShadow: 'var(--yes-shadow-md)',
                 }}
               >
-                <div className="mb-2 px-2 text-[10px] font-bold uppercase tracking-widest text-[var(--yes-text-tertiary)]">
+                <div
+                  style={{
+                    paddingBottom: 'var(--yes-space-1)',
+                    marginBottom: 'var(--yes-space-1)',
+                    fontSize: 'var(--yes-text-xs)',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.08em',
+                    color: 'var(--yes-color-text-muted)',
+                  }}
+                >
                   Filtrar por Campaña
                 </div>
-                <div className="custom-scrollbar max-h-60 space-y-0.5 overflow-y-auto">
-                  {campaigns.map((c) => (
-                    <button
-                      key={c}
-                      onClick={() => {
-                        setSelectedCampaign(selectedCampaign === c ? '' : c);
-                        setShowCampaignsDropdown(false);
-                      }}
-                      className="flex w-full items-center justify-between rounded-sm px-3 py-2 text-left transition-colors hover:bg-muted"
-                    >
-                      <span
-                        className="truncate text-sm tracking-tight text-[var(--yes-text-primary)]"
-                        style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
-                      >
-                        {c}
-                      </span>
-                      {selectedCampaign === c && (
-                        <div
-                          className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-sm"
-                          style={{ background: 'var(--yes-accent-primary)' }}
-                        >
-                          <svg className="h-3 w-3 text-primary-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={4}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                          </svg>
-                        </div>
-                      )}
-                    </button>
-                  ))}
-                </div>
+                {campaigns.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => {
+                      setSelectedCampaign(selectedCampaign === c ? '' : c);
+                      setShowCampaignsDropdown(false);
+                    }}
+                    style={{
+                      display: 'flex',
+                      width: '100%',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: 'var(--yes-space-1-5) var(--yes-space-2)',
+                      border: 'none',
+                      background: 'transparent',
+                      borderRadius: 'var(--yes-radius-btn)',
+                      fontFamily: 'var(--yes-font-sans)',
+                      fontSize: 'var(--yes-text-sm)',
+                      color: 'var(--yes-color-text)',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                    }}
+                  >
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {c}
+                    </span>
+                    {selectedCampaign === c && (
+                      <span style={{ color: 'var(--yes-color-primary)', fontSize: 'var(--yes-text-xs)', flexShrink: 0 }}>✓</span>
+                    )}
+                  </button>
+                ))}
               </div>
             </>
           )}
         </div>
-        )}
+      )}
 
-        {/* View Mode Toggle */}
-        {onViewModeChange && (
-          <div
-            className="flex items-center rounded-xl p-1"
-            style={{
-              background: 'var(--yes-surface-primary)',
-              border: '1px solid var(--yes-border-subtle)',
-            }}
-          >
-            <button
-              onClick={() => onViewModeChange('list')}
-              className={cn(
-                "rounded-md p-2 transition-all",
-                viewMode === 'list'
-                  ? "text-white"
-                  : "text-[var(--yes-text-secondary)] hover:text-[var(--yes-text-primary)]"
-              )}
-              style={{
-                background: viewMode === 'list' ? 'var(--yes-accent-primary)' : 'transparent',
-              }}
-              aria-label="List view"
-            >
-              <List className="h-4 w-4" />
-            </button>
-            <button
-              onClick={() => onViewModeChange('grid')}
-              className={cn(
-                "rounded-md p-2 transition-all",
-                viewMode === 'grid'
-                  ? "text-white"
-                  : "text-[var(--yes-text-secondary)] hover:text-[var(--yes-text-primary)]"
-              )}
-              style={{
-                background: viewMode === 'grid' ? 'var(--yes-accent-primary)' : 'transparent',
-              }}
-              aria-label="Grid view"
-            >
-              <LayoutGrid className="h-4 w-4" />
-            </button>
-          </div>
-        )}
+      {/* Clear all filters */}
+      {hasActiveFilters && (
+        <button
+          type="button"
+          onClick={clearAll}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 'var(--yes-space-1)',
+            height: 'var(--yes-size-height-sm)',
+            padding: '0 var(--yes-space-2)',
+            borderRadius: 'var(--yes-radius-btn)',
+            border: 'none',
+            background: 'var(--yes-color-danger-subtle)',
+            color: 'var(--yes-color-danger)',
+            fontFamily: 'var(--yes-font-sans)',
+            fontSize: 'var(--yes-text-xs)',
+            fontWeight: 700,
+            cursor: 'pointer',
+            textTransform: 'uppercase',
+            letterSpacing: '0.04em',
+          }}
+        >
+          <X size={12} />
+          Limpiar
+        </button>
+      )}
 
-        {/* Clear Filters */}
-        {hasActiveFilters && (
+      {/* View mode toggle */}
+      {onViewModeChange && (
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            borderRadius: 'var(--yes-radius-btn)',
+            padding: 2,
+            background: 'var(--yes-color-surface)',
+            border: '1px solid var(--yes-color-border)',
+          }}
+        >
           <button
-            onClick={clearAll}
-            className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-tight transition-colors hover:bg-[var(--yes-error)] hover:text-white"
+            type="button"
+            onClick={() => onViewModeChange('list')}
+            aria-label="Vista de lista"
             style={{
-              background: 'var(--yes-error-light)',
-              color: 'var(--yes-error)',
-              letterSpacing: 'var(--letter-spacing-tight)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              borderRadius: 'var(--yes-radius-btn)',
+              border: 'none',
+              cursor: 'pointer',
+              background: viewMode === 'list' ? 'var(--yes-color-primary)' : 'transparent',
+              color: viewMode === 'list' ? 'var(--yes-primitive-white)' : 'var(--yes-color-text-muted)',
+              transition: 'background 150ms, color 150ms',
             }}
           >
-            <X className="h-3.5 w-3.5" />
-            Limpiar
+            <List size={14} />
           </button>
-        )}
-
-        {onCreateClick && (
           <button
-            onClick={onCreateClick}
-            className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors"
+            type="button"
+            onClick={() => onViewModeChange('grid')}
+            aria-label="Vista de cuadrícula"
             style={{
-              background: 'var(--yes-accent-primary)',
-              boxShadow: 'var(--yes-shadow-sm)',
-              letterSpacing: 'var(--letter-spacing-tight)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 28,
+              height: 28,
+              borderRadius: 'var(--yes-radius-btn)',
+              border: 'none',
+              cursor: 'pointer',
+              background: viewMode === 'grid' ? 'var(--yes-color-primary)' : 'transparent',
+              color: viewMode === 'grid' ? 'var(--yes-primitive-white)' : 'var(--yes-color-text-muted)',
+              transition: 'background 150ms, color 150ms',
             }}
           >
-            <span className="text-base leading-none">+</span>
-            <span>Crear</span>
+            <LayoutGrid size={14} />
           </button>
-        )}
-      </div>
+        </div>
+      )}
+
+      {/* Create button */}
+      {onCreateClick && (
+        <button
+          type="button"
+          onClick={onCreateClick}
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 'var(--yes-space-1)',
+            height: 'var(--yes-size-height-sm)',
+            padding: '0 var(--yes-space-3)',
+            borderRadius: 'var(--yes-radius-btn)',
+            border: 'none',
+            background: 'var(--yes-color-primary)',
+            color: 'var(--yes-primitive-white)',
+            fontFamily: 'var(--yes-font-sans)',
+            fontSize: 'var(--yes-text-sm)',
+            fontWeight: 600,
+            cursor: 'pointer',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <span style={{ fontSize: 'var(--yes-text-base)', lineHeight: 1 }}>+</span>
+          <span>Crear</span>
+        </button>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="yes-link-root">
+      <Toolbar
+        value={search}
+        onChange={setSearch}
+        searchPlaceholder="Buscar enlaces, URLs, campañas..."
+        actions={filterActions}
+      />
     </div>
   );
 };

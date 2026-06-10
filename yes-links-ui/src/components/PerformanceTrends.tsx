@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Widget } from '@yesbpo/ui';
 
 export interface TrendData {
   date: string;
@@ -36,19 +37,16 @@ export const PerformanceTrends: React.FC<PerformanceTrendsProps> = ({ state, dat
 
   if (state === 'loading') {
     return (
-      <div
-        data-testid="trends-loading"
-        className="yes-link-root rounded-[18px] p-6"
-        style={{
-          background: 'var(--yes-surface-primary)',
-          border: '1px solid var(--yes-border-subtle)',
-          boxShadow: 'var(--yes-shadow-md)',
-        }}
-      >
-        <div className="mb-2 h-8 w-48 animate-pulse rounded bg-[var(--yes-surface-tertiary)]" />
-        <div className="mb-8 h-4 w-64 animate-pulse rounded bg-[var(--yes-surface-tertiary)]" />
-        <div className="h-[240px] w-full animate-pulse rounded-[14px] bg-[var(--yes-surface-tertiary)]" />
-      </div>
+      <Widget title="Tendencias de Rendimiento">
+        <div
+          data-testid="trends-loading"
+          className="yes-link-root"
+        >
+          <div className="mb-2 h-8 w-48 animate-pulse rounded bg-[var(--yl-surface-tertiary)]" />
+          <div className="mb-8 h-4 w-64 animate-pulse rounded bg-[var(--yl-surface-tertiary)]" />
+          <div className="h-[240px] w-full animate-pulse rounded-[14px] bg-[var(--yl-surface-tertiary)]" />
+        </div>
+      </Widget>
     );
   }
 
@@ -76,12 +74,12 @@ export const PerformanceTrends: React.FC<PerformanceTrendsProps> = ({ state, dat
       <svg width="100%" height="100%" viewBox={`0 0 ${width} ${height}`} className="overflow-visible">
         <defs>
           <linearGradient id="clicks-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--yes-chart-primary)" stopOpacity={0.018} />
-            <stop offset="100%" stopColor="var(--yes-chart-primary)" stopOpacity={0} />
+            <stop offset="0%" stopColor="var(--yl-chart-primary)" stopOpacity={0.018} />
+            <stop offset="100%" stopColor="var(--yl-chart-primary)" stopOpacity={0} />
           </linearGradient>
           <linearGradient id="conversions-grad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#88c57d" stopOpacity={0.13} />
-            <stop offset="100%" stopColor="var(--yes-success)" stopOpacity={0.02} />
+            <stop offset="100%" stopColor="var(--yl-success)" stopOpacity={0.02} />
           </linearGradient>
         </defs>
 
@@ -94,14 +92,14 @@ export const PerformanceTrends: React.FC<PerformanceTrendsProps> = ({ state, dat
                 y1={y}
                 x2={padding.left + chartWidth}
                 y2={y}
-                stroke="var(--yes-border-subtle)"
+                stroke="var(--yl-border-subtle)"
                 strokeDasharray="3 5"
               />
               <text
                 x={padding.left - 8}
                 y={y + 4}
                 textAnchor="end"
-                className="fill-[var(--yes-text-tertiary)] text-[10px]"
+                className="fill-[var(--yl-text-tertiary)] text-[10px]"
                 style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
               >
                 {value}
@@ -116,7 +114,7 @@ export const PerformanceTrends: React.FC<PerformanceTrendsProps> = ({ state, dat
         <path
           d={clickLinePath}
           fill="none"
-          stroke="var(--yes-chart-primary)"
+          stroke="var(--yl-chart-primary)"
           strokeOpacity="0.28"
           strokeWidth="1.1"
           strokeLinecap="round"
@@ -142,7 +140,7 @@ export const PerformanceTrends: React.FC<PerformanceTrendsProps> = ({ state, dat
               x={x}
               y={height - 12}
               textAnchor="middle"
-              className="fill-[var(--yes-text-tertiary)] text-[10px]"
+              className="fill-[var(--yl-text-tertiary)] text-[10px]"
               style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
             >
               {label}
@@ -154,51 +152,29 @@ export const PerformanceTrends: React.FC<PerformanceTrendsProps> = ({ state, dat
   };
 
   return (
-    <div
-      className="yes-link-root rounded-[18px] p-6"
-      style={{
-        background: 'var(--yes-surface-primary)',
-        border: '1px solid var(--yes-border-subtle)',
-        boxShadow: 'var(--yes-shadow-md)',
-      }}
-    >
-      <div className="mb-6">
-        <h3
-          className="mb-1 text-base font-semibold text-[var(--yes-text-primary)]"
-          style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
-        >
-          Performance Trends
-        </h3>
-        <p
-          className="text-xs text-[var(--yes-text-tertiary)]"
-          style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
-        >
-          Clicks and conversions over the last 30 days
-        </p>
-      </div>
-
+    <Widget title="Tendencias de Rendimiento">
       <div className="mb-4 h-[320px] w-full">{renderChart()}</div>
 
       <div className="flex items-center justify-center gap-6 pt-2">
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-[var(--yes-chart-primary)]" />
+          <div className="h-3 w-3 rounded-full bg-[var(--yl-chart-primary)]" />
           <span
-            className="text-[11px] text-[var(--yes-text-secondary)]"
+            className="text-[11px] text-[var(--yl-text-secondary)]"
             style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
           >
-            Clicks
+            Clics
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="h-3 w-3 rounded-full bg-[var(--yes-success)]" />
+          <div className="h-3 w-3 rounded-full bg-[var(--yl-success)]" />
           <span
-            className="text-[11px] text-[var(--yes-text-secondary)]"
+            className="text-[11px] text-[var(--yl-text-secondary)]"
             style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
           >
-            Conversions
+            Conversiones
           </span>
         </div>
       </div>
-    </div>
+    </Widget>
   );
 };
