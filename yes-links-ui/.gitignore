@@ -4,7 +4,12 @@ node_modules
 .pnp.js
 
 # Build
-dist
+# dist/ tracked selectively — bundle artifacts committed for npm distribution
+dist/*
+!dist/yes-links-ui.js
+!dist/yes-links-ui.umd.cjs
+!dist/links-ui.css
+!dist/index.d.ts
 .next
 out
 storybook-static

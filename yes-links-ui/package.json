@@ -11,7 +11,8 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "test": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "check-dist": "node -e \"const p=require('./dist/yes-links-ui.umd.cjs');['YesLinksProvider','YesLinksDashboard','ActiveLinksPage','GlobalStatsPage','KPIStats','FilterBar','LinkCard','LinkList','PerformanceTrends','CreateLinkOverlay','useNotification','injectTheme'].forEach(n=>{if(!p[n])throw new Error('Missing: '+n)});console.log('dist OK')\""
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
