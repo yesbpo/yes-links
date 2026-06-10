@@ -26,7 +26,7 @@ test.describe('CreateLinkForm E2E', () => {
   })
 
   test('adds a tag in the form and sees it as yes-ui Badge chip', async ({ page }) => {
-    const tagInput = page.getByLabel(/etiquetas/i)
+    const tagInput = page.getByPlaceholder(/añadir etiqueta/i)
     await tagInput.fill('campana-verano')
     await tagInput.press('Enter')
     await expect(page.getByText('campana-verano')).toBeVisible()

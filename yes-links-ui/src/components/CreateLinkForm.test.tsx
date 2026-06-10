@@ -1,4 +1,5 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, it, expect, vi } from 'vitest'
 import { CreateLinkForm } from './CreateLinkForm'
 import * as YesUI from '@yesbpo/ui'
@@ -61,5 +62,26 @@ describe('CreateLinkForm (yes-ui migration)', () => {
       undefined
     )
     buttonSpy.mockRestore()
+  })
+
+  it('wires TagInput to form state — adding a tag appears in onSubmit payload', async () => {
+    const onSubmit = vi.fn().mockResolvedValue({})
+    const user = userEvent.setup()
+    render(<CreateLinkForm onSubmit={onSubmit} isSubmitting={false} />)
+
+    // Add a tag via TagInput
+    const tagInput = screen.getByRole('textbox', { name: /etiquetas|añadir/i })
+    await user.type(tagInput, 'promo')
+    await user.keyboard('{Enter}')
+
+    // Fill required URL field and submit
+    await user.type(screen.getByLabelText(/url de destino/i), 'https://yes.engineering')
+    await user.click(screen.getByRole('button', { name: /crear enlace/i }))
+
+    await waitFor(() => {
+      expect(onSubmit).toHaveBeenCalledWith(
+        expect.objectContaining({ tags: ['promo'] })
+      )
+    })
   })
 })
