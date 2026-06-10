@@ -18,6 +18,7 @@ export default defineConfig({
       entry: path.resolve(__dirname, 'src/index.ts'),
       name: 'YesLinksUI',
       fileName: (format) => `yes-links-ui.${format === 'es' ? 'js' : 'umd.cjs'}`,
+      cssFileName: 'yes-links-ui',
     },
     rollupOptions: {
       external: ['react', 'react-dom', 'next', '@yesbpo/ui'],
