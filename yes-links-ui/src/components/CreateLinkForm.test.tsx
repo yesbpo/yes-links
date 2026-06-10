@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { CreateLinkForm } from './CreateLinkForm'
+import * as YesUI from '@yesbpo/ui'
 
 describe('CreateLinkForm (Validation & Resilience)', () => {
   it('should show an actionable error for an invalid URL', async () => {
@@ -34,5 +35,31 @@ describe('CreateLinkForm (Validation & Resilience)', () => {
     render(<CreateLinkForm onSubmit={vi.fn()} isSubmitting={true} />)
     const button = screen.getByRole('button', { name: /creando/i })
     expect(button).toBeDisabled()
+  })
+})
+
+describe('CreateLinkForm (yes-ui migration)', () => {
+  it('renders URL field using yes-ui Input', () => {
+    const inputSpy = vi.spyOn(YesUI, 'Input')
+    render(<CreateLinkForm onSubmit={vi.fn()} isSubmitting={false} />)
+    expect(inputSpy).toHaveBeenCalled()
+    inputSpy.mockRestore()
+  })
+
+  it('renders submit button using yes-ui Button', () => {
+    const buttonSpy = vi.spyOn(YesUI, 'Button')
+    render(<CreateLinkForm onSubmit={vi.fn()} isSubmitting={false} />)
+    expect(buttonSpy).toHaveBeenCalled()
+    buttonSpy.mockRestore()
+  })
+
+  it('passes isLoading=true to yes-ui Button when isSubmitting', () => {
+    const buttonSpy = vi.spyOn(YesUI, 'Button')
+    render(<CreateLinkForm onSubmit={vi.fn()} isSubmitting={true} />)
+    expect(buttonSpy).toHaveBeenCalledWith(
+      expect.objectContaining({ isLoading: true }),
+      undefined
+    )
+    buttonSpy.mockRestore()
   })
 })
