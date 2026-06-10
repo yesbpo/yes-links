@@ -1,12 +1,12 @@
 'use client'
 
-import React from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { BarChart3, Download } from 'lucide-react'
-import { KPIStats } from '@/components/KPIStats'
-import { PerformanceTrends } from '@/components/PerformanceTrends'
+import { KPIStats, type KPIStatsData } from '@/components/KPIStats'
+import { PerformanceTrends, type TrendData } from '@/components/PerformanceTrends'
 import { YesLinksShell } from '@/components/YesLinksShell'
 
-const defaultKpiData = {
+const defaultKpiData: KPIStatsData = {
   total_clicks: 15430,
   total_links: 8,
   active_links: 6,
@@ -17,7 +17,7 @@ const defaultKpiData = {
   },
 }
 
-const defaultTrendData = [
+const defaultTrendData: TrendData[] = [
   { date: '2026-02-10', clicks: 146, conversions: 138 },
   { date: '2026-02-11', clicks: 116, conversions: 108 },
   { date: '2026-02-12', clicks: 154, conversions: 152 },
@@ -50,40 +50,73 @@ const defaultTrendData = [
   { date: '2026-03-11', clicks: 146, conversions: 142 },
 ]
 
-const panelStyle = {
-  border: '1px solid var(--yes-border-subtle)',
-  boxShadow: 'var(--yes-shadow-md)',
-} as const
+export interface GlobalStatsDataSource {
+  loadStats: () => Promise<{ kpiData: KPIStatsData; trendData: TrendData[] }>
+  exportReport?: () => Promise<void>
+}
 
 export interface GlobalStatsPageProps {
-  kpiData?: typeof defaultKpiData
-  trendData?: typeof defaultTrendData
+  dataSource?: GlobalStatsDataSource
+  kpiData?: KPIStatsData
+  trendData?: TrendData[]
 }
 
 export const GlobalStatsPage: React.FC<GlobalStatsPageProps> = ({
-  kpiData = defaultKpiData,
-  trendData = defaultTrendData,
+  dataSource,
+  kpiData: staticKpiData,
+  trendData: staticTrendData,
 }) => {
+  const [loadState, setLoadState] = useState<'idle' | 'loading' | 'success' | 'error'>(
+    dataSource ? 'loading' : 'idle'
+  )
+  const [asyncKpiData, setAsyncKpiData] = useState<KPIStatsData | null>(null)
+  const [asyncTrendData, setAsyncTrendData] = useState<TrendData[]>([])
+
+  const fetchStats = useCallback(async () => {
+    if (!dataSource) return
+    setLoadState('loading')
+    try {
+      const result = await dataSource.loadStats()
+      setAsyncKpiData(result.kpiData)
+      setAsyncTrendData(result.trendData)
+      setLoadState('success')
+    } catch {
+      setLoadState('error')
+    }
+  }, [dataSource])
+
+  useEffect(() => {
+    if (dataSource) {
+      fetchStats()
+    }
+  }, [dataSource, fetchStats])
+
+  const kpiData = dataSource ? asyncKpiData : (staticKpiData ?? defaultKpiData)
+  const trendData = dataSource ? asyncTrendData : (staticTrendData ?? defaultTrendData)
+  const kpiState = dataSource
+    ? (loadState as 'idle' | 'loading' | 'success' | 'error')
+    : 'success'
+
   return (
     <YesLinksShell activeTab="stats">
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--yes-surface-tertiary)]"
-              style={{ border: '1px solid var(--yes-border-subtle)' }}
+              className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--yl-surface-tertiary)]"
+              style={{ border: '1px solid var(--yl-border-subtle)' }}
             >
-              <BarChart3 className="h-5 w-5 text-[var(--yes-accent-primary)]" />
+              <BarChart3 className="h-5 w-5 text-[var(--yl-accent-primary)]" />
             </div>
             <div>
               <h1
-                className="text-[34px] font-semibold text-[var(--yes-text-primary)]"
+                className="text-[34px] font-semibold text-[var(--yl-text-primary)]"
                 style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
               >
                 Estadísticas Globales
               </h1>
               <p
-                className="text-sm text-[var(--yes-text-secondary)]"
+                className="text-sm text-[var(--yl-text-secondary)]"
                 style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
               >
                 Analíticas y métricas de rendimiento de todos los enlaces
@@ -92,130 +125,33 @@ export const GlobalStatsPage: React.FC<GlobalStatsPageProps> = ({
           </div>
 
           <button
-            className="flex items-center gap-2 rounded-xl bg-[var(--yes-surface-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--yes-text-primary)] transition-colors hover:bg-[var(--yes-surface-tertiary)]"
+            className="flex items-center gap-2 rounded-xl bg-[var(--yl-surface-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--yl-text-primary)] transition-colors hover:bg-[var(--yl-surface-tertiary)]"
             style={{
-              border: '1px solid var(--yes-border-subtle)',
-              boxShadow: 'var(--yes-shadow-md)',
+              border: '1px solid var(--yl-border-subtle)',
+              boxShadow: 'var(--yl-shadow-md)',
               letterSpacing: 'var(--letter-spacing-tight)',
             }}
+            onClick={() => dataSource?.exportReport?.()}
           >
             <Download className="h-4 w-4" />
             <span>Exportar Reporte</span>
           </button>
         </div>
 
-        <KPIStats state="success" data={kpiData} />
-        <PerformanceTrends state="success" data={trendData} />
+        {dataSource && loadState === 'loading' && (
+          <div data-testid="stats-loading">Cargando estadísticas...</div>
+        )}
 
-        <div className="grid gap-4 md:grid-cols-2">
-          <section
-            className="rounded-[20px] bg-[var(--yes-surface-primary)] p-6"
-            style={panelStyle}
-          >
-            <h3
-              className="mb-4 text-base font-semibold text-[var(--yes-text-primary)]"
-              style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
-            >
-              Enlaces con Mejor Rendimiento
-            </h3>
+        {dataSource && loadState === 'error' && (
+          <div data-testid="stats-error">Error al cargar las estadísticas.</div>
+        )}
 
-            <div className="space-y-3">
-              {[
-                { rank: 1, code: 'WEB-DEMO', clicks: 4291, change: '+12%' },
-                { rank: 2, code: 'EVENT-24', clicks: 3156, change: '+8%' },
-                { rank: 3, code: 'PRD-2024', clicks: 2847, change: '+15%' },
-              ].map((item) => (
-                <div
-                  key={item.code}
-                  className="flex items-center justify-between rounded-xl bg-[var(--yes-surface-tertiary)] p-3"
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-6 w-6 items-center justify-center rounded bg-[var(--yes-accent-light)] text-xs font-semibold text-[var(--yes-accent-primary)]"
-                      style={{ fontFamily: 'var(--font-mono)' }}
-                    >
-                      {item.rank}
-                    </div>
-                    <span
-                      className="text-sm font-semibold text-[var(--yes-text-primary)]"
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        letterSpacing: 'var(--letter-spacing-tight)',
-                      }}
-                    >
-                      {item.code}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-3">
-                    <span
-                      className="text-sm font-semibold text-[var(--yes-text-primary)]"
-                      style={{ fontFamily: 'var(--font-mono)' }}
-                    >
-                      {item.clicks.toLocaleString()}
-                    </span>
-                    <span className="rounded bg-[var(--yes-success-light)] px-2 py-1 text-xs font-semibold text-[var(--yes-success)]">
-                      {item.change}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <section
-            className="rounded-[20px] bg-[var(--yes-surface-primary)] p-6"
-            style={panelStyle}
-          >
-            <h3
-              className="mb-4 text-base font-semibold text-[var(--yes-text-primary)]"
-              style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
-            >
-              Actividad Reciente
-            </h3>
-
-            <div className="space-y-4">
-              {[
-                { action: 'Enlace creado', code: 'CASE-FIN', time: 'hace 2 horas' },
-                { action: 'Clics registrados', code: 'DOCS-API', time: 'hace 5 horas' },
-                { action: 'Enlace compartido', code: 'OLD-PROMO', time: 'hace 1 día' },
-                { action: 'Enlace copiado', code: 'CAMPAIGN-Q4', time: 'hace 2 días' },
-              ].map((item) => (
-                <div key={`${item.action}-${item.code}`} className="flex items-start gap-3">
-                  <div
-                    className="mt-1.5 h-2 w-2 rounded-full bg-[var(--yes-accent-primary)]"
-                    style={{ boxShadow: '0 0 0 4px var(--yes-accent-light)' }}
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline gap-2">
-                      <span
-                        className="text-sm text-[var(--yes-text-primary)]"
-                        style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
-                      >
-                        {item.action}
-                      </span>
-                      <span
-                        className="text-sm font-semibold text-[var(--yes-text-primary)]"
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          letterSpacing: 'var(--letter-spacing-tight)',
-                        }}
-                      >
-                        {item.code}
-                      </span>
-                    </div>
-                    <div
-                      className="mt-0.5 text-xs text-[var(--yes-text-tertiary)]"
-                      style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
-                    >
-                      {item.time}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
+        {(!dataSource || loadState === 'success') && (
+          <>
+            <KPIStats state={kpiState} data={kpiData} />
+            <PerformanceTrends state={kpiState} data={trendData} />
+          </>
+        )}
       </div>
     </YesLinksShell>
   )
