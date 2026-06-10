@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import '@yesbpo/ui/tokens/primitives';
-import '@yesbpo/ui/tokens/default';
-import '@yesbpo/ui/styles/layout';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

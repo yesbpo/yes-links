@@ -19,7 +19,7 @@ describe('yes-ui infrastructure', () => {
   })
 
   it('Spinner renders', () => {
-    render(<Spinner size="sm" />)
-    expect(document.querySelector('[aria-label]') ?? document.querySelector('svg')).not.toBeNull()
+    const { container } = render(<Spinner size="sm" />)
+    expect(container.querySelector('[aria-label]') ?? container.querySelector('svg')).not.toBeNull()
   })
 })
