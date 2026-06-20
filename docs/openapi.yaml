@@ -35,12 +35,19 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/LinkResponse'
+        '409':
+          description: Custom code already in use
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '422':
           description: Validation error
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+
   /{short_code}:
     get:
       summary: Redirect by short code
@@ -179,6 +186,12 @@ components:
         target_url:
           type: string
           format: uri
+        custom_code:
+          type: string
+          nullable: true
+          minLength: 3
+          maxLength: 30
+          pattern: '^[a-zA-Z0-9\-]+$'
         campaign:
           type: string
           nullable: true

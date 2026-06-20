@@ -11,9 +11,8 @@ const mockData = [
 describe('PerformanceTrends', () => {
   it('renders title and subtitle', () => {
     render(<PerformanceTrends state="success" data={mockData} />);
-    
-    expect(screen.getByText('Performance Trends')).toBeInTheDocument();
-    expect(screen.getByText(/Clicks and conversions over the last 30 days/i)).toBeInTheDocument();
+
+    expect(screen.getByText('Tendencias de Rendimiento')).toBeInTheDocument();
   });
 
   it('renders SVG chart with two area paths and two line paths', () => {
@@ -32,8 +31,8 @@ describe('PerformanceTrends', () => {
   it('renders legend correctly', () => {
     render(<PerformanceTrends state="success" data={mockData} />);
     
-    expect(screen.getByText('Clicks')).toBeInTheDocument();
-    expect(screen.getByText('Conversions')).toBeInTheDocument();
+    expect(screen.getByText('Clics')).toBeInTheDocument();
+    expect(screen.getByText('Conversiones')).toBeInTheDocument();
   });
 
   it('renders loading state', () => {

@@ -153,3 +153,50 @@ def test_delete_link_success(client):
 def test_delete_link_not_found(client):
     response = client.delete("/links/not-found")
     assert response.status_code == 404
+
+
+def test_create_link_custom_code_success(client):
+    response = client.post(
+        "/links",
+        json={
+            "target_url": "https://example.com/custom",
+            "custom_code": "my-alias-2026",
+            "campaign": "custom",
+            "tags": [],
+        },
+    )
+    assert response.status_code == 201
+    assert response.json()["short_code"] == "my-alias-2026"
+
+    # Verify redirect works
+    redirect = client.get("/my-alias-2026", follow_redirects=False)
+    assert redirect.status_code == 302
+    assert redirect.headers["location"] == "https://example.com/custom"
+
+
+def test_create_link_custom_code_duplicate(client):
+    # Create first
+    first = client.post(
+        "/links", json={"target_url": "https://example.com/first", "custom_code": "collision"}
+    )
+    assert first.status_code == 201
+
+    # Try duplicate
+    second = client.post(
+        "/links", json={"target_url": "https://example.com/second", "custom_code": "collision"}
+    )
+    assert second.status_code == 409
+
+
+def test_create_link_custom_code_invalid_format(client):
+    response = client.post(
+        "/links", json={"target_url": "https://example.com", "custom_code": "invalid code!"}
+    )
+    assert response.status_code == 422
+
+
+def test_create_link_custom_code_reserved_word(client):
+    response = client.post(
+        "/links", json={"target_url": "https://example.com", "custom_code": "health"}
+    )
+    assert response.status_code == 422

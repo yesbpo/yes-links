@@ -1,11 +1,11 @@
-# @yes/links-ui SDK
+# @yesbpo/links-ui SDK
 
 El SDK de **YES LINKS** es una librería de componentes React diseñada para integrarse en cualquier aplicación del ecosistema Yes. Permite gestionar enlaces cortos, monitorear campañas y visualizar analíticas con un enfoque en **resiliencia**, **observabilidad** y **cero conflictos de estilo**.
 
 ## 1. Instalación
 
 ```bash
-npm install @yes/links-ui
+npm install @yesbpo/links-ui
 ```
 
 ## 2. Uso Básico
@@ -13,8 +13,8 @@ npm install @yes/links-ui
 El SDK utiliza el patrón de **Provider** para gestionar la autenticación, el tema visual y la telemetría.
 
 ```tsx
-import { YesLinksProvider, YesLinksDashboard } from '@yes/links-ui';
-import '@yes/links-ui/dist/style.css';
+import { YesLinksProvider, YesLinksDashboard } from '@yesbpo/links-ui';
+import '@yesbpo/links-ui/style.css';
 
 function App() {
   const auth = {
@@ -66,7 +66,7 @@ Esta librería implementa el patrón de **Acciones Correctivas** en cada fallo.
 
 ### Uso de RemediationToast
 ```tsx
-import { useNotification } from '@yes/links-ui';
+import { useNotification } from '@yesbpo/links-ui';
 
 const { error } = useNotification();
 

@@ -1,5 +1,5 @@
 /**
- * Public API for @yes/links-ui
+ * Public API for @yesbpo/links-ui
  */
 export * from './providers/YesLinksProvider';
 export * from './components/YesLinksShell';

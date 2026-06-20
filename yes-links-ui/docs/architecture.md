@@ -7,7 +7,7 @@
 
 ## 2. Integration Model (The Provider)
 The SDK replaces the iframe handshake with a **React Context Provider**:
-1. **Host Action:** `npm install @yes/links-ui`.
+1. **Host Action:** `npm install @yesbpo/links-ui`.
 2. **Implementation:**
    ```tsx
    <YesLinksProvider token={jwt} theme={themeTokens}>

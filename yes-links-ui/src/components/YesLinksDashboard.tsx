@@ -113,8 +113,8 @@ const defaultFilters: DashboardFilters = {
 }
 
 const infoPanelStyle = {
-  border: '1px solid var(--yes-border-subtle)',
-  boxShadow: 'var(--yes-shadow-sm)',
+  border: '1px solid var(--yl-border-subtle)',
+  boxShadow: 'var(--yl-shadow-sm)',
 } as const
 
 function getScopeLabel(scope: DashboardScope) {
@@ -313,24 +313,24 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-center gap-3">
             <div
-              className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--yes-surface-tertiary)]"
-              style={{ border: '1px solid var(--yes-border-subtle)' }}
+              className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--yl-surface-tertiary)]"
+              style={{ border: '1px solid var(--yl-border-subtle)' }}
             >
               {showLinks && showStats ? (
-                <BarChart3 className="h-5 w-5 text-[var(--yes-accent-primary)]" />
+                <BarChart3 className="h-5 w-5 text-[var(--yl-accent-primary)]" />
               ) : (
-                <Link2 className="h-5 w-5 text-[var(--yes-accent-primary)]" />
+                <Link2 className="h-5 w-5 text-[var(--yl-accent-primary)]" />
               )}
             </div>
             <div>
               <h1
-                className="text-[34px] font-semibold text-[var(--yes-text-primary)]"
+                className="text-[34px] font-semibold text-[var(--yl-text-primary)]"
                 style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
               >
                 Dashboard Yes Links
               </h1>
               <p
-                className="text-sm text-[var(--yes-text-secondary)]"
+                className="text-sm text-[var(--yl-text-secondary)]"
                 style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
               >
                 Gestiona enlaces y analiticas por {scopeLabel.toLowerCase()} para toda la organizacion
@@ -340,7 +340,7 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <label
-              className="flex min-w-[220px] flex-col gap-1 text-xs font-semibold text-[var(--yes-text-secondary)]"
+              className="flex min-w-[220px] flex-col gap-1 text-xs font-semibold text-[var(--yl-text-secondary)]"
               style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
             >
               {scopeLabel.toUpperCase()}
@@ -348,10 +348,10 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
                 aria-label={`Seleccionar ${scopeLabel}`}
                 value={selectedScopeValue}
                 onChange={(event) => setSelectedScopeValue(event.target.value)}
-                className="rounded-xl bg-[var(--yes-surface-primary)] px-4 py-2.5 text-sm font-medium text-[var(--yes-text-primary)] outline-none"
+                className="rounded-xl bg-[var(--yl-surface-primary)] px-4 py-2.5 text-sm font-medium text-[var(--yl-text-primary)] outline-none"
                 style={{
-                  border: '1px solid var(--yes-border-subtle)',
-                  boxShadow: 'var(--yes-shadow-sm)',
+                  border: '1px solid var(--yl-border-subtle)',
+                  boxShadow: 'var(--yl-shadow-sm)',
                   letterSpacing: 'var(--letter-spacing-tight)',
                 }}
               >
@@ -366,10 +366,10 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
             {showStats && dataSource.exportReport && (
               <button
                 onClick={() => void handleExport()}
-                className="flex items-center justify-center gap-2 rounded-xl bg-[var(--yes-surface-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--yes-text-primary)] transition-colors hover:bg-[var(--yes-surface-tertiary)]"
+                className="flex items-center justify-center gap-2 rounded-xl bg-[var(--yl-surface-primary)] px-4 py-2.5 text-sm font-semibold text-[var(--yl-text-primary)] transition-colors hover:bg-[var(--yl-surface-tertiary)]"
                 style={{
-                  border: '1px solid var(--yes-border-subtle)',
-                  boxShadow: 'var(--yes-shadow-md)',
+                  border: '1px solid var(--yl-border-subtle)',
+                  boxShadow: 'var(--yl-shadow-md)',
                   letterSpacing: 'var(--letter-spacing-tight)',
                 }}
               >
@@ -383,9 +383,9 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
                 onClick={() => setIsCreateOpen(true)}
                 className="flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors"
                 style={{
-                  background: 'var(--yes-accent-primary)',
-                  border: '1px solid var(--yes-border-subtle)',
-                  boxShadow: 'var(--yes-shadow-md)',
+                  background: 'var(--yl-accent-primary)',
+                  border: '1px solid var(--yl-border-subtle)',
+                  boxShadow: 'var(--yl-shadow-md)',
                   letterSpacing: 'var(--letter-spacing-tight)',
                 }}
               >
@@ -398,11 +398,11 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
 
         {!showLinks && !showStats && (
           <section
-            className="rounded-[20px] bg-[var(--yes-surface-primary)] p-6"
+            className="rounded-[20px] bg-[var(--yl-surface-primary)] p-6"
             style={infoPanelStyle}
           >
             <p
-              className="text-sm text-[var(--yes-text-secondary)]"
+              className="text-sm text-[var(--yl-text-secondary)]"
               style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
             >
               Habilita al menos una seccion del dashboard para renderizar enlaces o estadisticas.
@@ -415,13 +415,13 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <h2
-                  className="text-lg font-semibold text-[var(--yes-text-primary)]"
+                  className="text-lg font-semibold text-[var(--yl-text-primary)]"
                   style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
                 >
                   Estadisticas Globales
                 </h2>
                 <p
-                  className="text-sm text-[var(--yes-text-secondary)]"
+                  className="text-sm text-[var(--yl-text-secondary)]"
                   style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
                 >
                   Rendimiento consolidado para {scope.options.find((option) => option.value === selectedScopeValue)?.label || selectedScopeValue}
@@ -439,11 +439,11 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
               </>
             ) : (
               <div
-                className="rounded-[20px] bg-[var(--yes-surface-primary)] p-6"
+                className="rounded-[20px] bg-[var(--yl-surface-primary)] p-6"
                 style={infoPanelStyle}
               >
                 <p
-                  className="text-sm text-[var(--yes-text-secondary)]"
+                  className="text-sm text-[var(--yl-text-secondary)]"
                   style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
                 >
                   Agrega `dataSource.loadStats` para habilitar la seccion de analiticas.
@@ -458,13 +458,13 @@ export const YesLinksDashboard: React.FC<YesLinksDashboardProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <h2
-                  className="text-lg font-semibold text-[var(--yes-text-primary)]"
+                  className="text-lg font-semibold text-[var(--yl-text-primary)]"
                   style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
                 >
                   Enlaces Activos
                 </h2>
                 <p
-                  className="text-sm text-[var(--yes-text-secondary)]"
+                  className="text-sm text-[var(--yl-text-secondary)]"
                   style={{ letterSpacing: 'var(--letter-spacing-tight)' }}
                 >
                   {totalLinks.toLocaleString()} enlaces • {totalClicks.toLocaleString()} clics totales

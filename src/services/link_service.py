@@ -5,6 +5,10 @@ from src.repositories.link_repository import LinkRepository
 from src.services.shortcode import generate_shortcode
 
 
+class CustomCodeConflictError(Exception):
+    pass
+
+
 class LinkService:
     def __init__(self, repo: LinkRepository):
         self.repo = repo
@@ -15,13 +19,20 @@ class LinkService:
         db: Session,
         *,
         target_url: str,
+        custom_code: str | None = None,
         campaign: str | None,
         tags: list[str],
         created_by: str,
     ):
         self._url_adapter.validate_python(target_url)
 
-        short_code = self._generate_unique_code(db)
+        if custom_code:
+            if self.repo.exists_short_code(db, custom_code):
+                raise CustomCodeConflictError(f"Short code '{custom_code}' is already in use.")
+            short_code = custom_code
+        else:
+            short_code = self._generate_unique_code(db)
+
         return self.repo.create(
             db,
             short_code=short_code,

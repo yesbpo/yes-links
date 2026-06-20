@@ -42,7 +42,7 @@ describe('useHandshake (Secure Iframe Communication)', () => {
 
     expect(result.current.isReady).toBe(true)
     expect(result.current.token).toBe('valid-jwt')
-    expect(document.documentElement.style.getPropertyValue('--yes-primary')).toBe('#ff0000')
+    expect(document.documentElement.style.getPropertyValue('--yl-primary')).toBe('#ff0000')
   })
 
   it('should ignore messages from unauthorized origins', () => {

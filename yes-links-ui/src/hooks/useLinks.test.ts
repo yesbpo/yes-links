@@ -80,4 +80,13 @@ describe('useLinks Hook', () => {
     expect(options.signal).toBeDefined();
     expect(options.signal).toBeInstanceOf(AbortSignal);
   });
+
+  it('uses provided baseUrl to build fetch URL', async () => {
+    renderHook(() => useLinks({ baseUrl: 'http://yes-links.local:8001' }))
+    await waitFor(() => expect(global.fetch).toHaveBeenCalled())
+
+    const fetchCall = vi.mocked(global.fetch).mock.calls[0]
+    const calledUrl = fetchCall[0] as string
+    expect(calledUrl).toContain('http://yes-links.local:8001/api/v1/links')
+  });
 });

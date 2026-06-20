@@ -27,8 +27,8 @@ describe('Design System: Theme Presets (Corporate Minimalism)', () => {
 
     injectTheme(corporateTheme, container)
 
-    expect(container.style.getPropertyValue('--yes-primary')).toBe('#1a1a1a')
-    expect(container.style.getPropertyValue('--yes-spacing-unit')).toBe('4px')
-    expect(container.style.getPropertyValue('--yes-font-weight-bold')).toBe('600')
+    expect(container.style.getPropertyValue('--yl-primary')).toBe('#1a1a1a')
+    expect(container.style.getPropertyValue('--yl-spacing-unit')).toBe('4px')
+    expect(container.style.getPropertyValue('--yl-font-weight-bold')).toBe('600')
   })
 })

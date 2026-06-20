@@ -6,7 +6,7 @@ import { ClicksChart } from './ClicksChart'
 import { LinkList } from './LinkList'
 import { CreateLinkForm } from './CreateLinkForm'
 import { BulkUpload } from './BulkUpload'
-import { CorporateContainer } from './ui/CorporateContainer'
+// CorporateContainer removed — replaced with plain div
 
 const DashboardMock = () => {
   const mockLinks = [
@@ -27,7 +27,7 @@ const DashboardMock = () => {
 
   return (
     <main className="yes-link-root min-h-screen bg-muted/30 p-6">
-      <CorporateContainer className="space-y-8">
+      <div className="mx-auto w-full max-w-6xl space-y-8">
         <header className="flex items-center justify-between border-b border-muted pb-4">
           <h1 className="text-xl font-bold text-foreground">Links Analytics Dashboard</h1>
         </header>
@@ -66,7 +66,7 @@ const DashboardMock = () => {
             />
           </div>
         </div>
-      </CorporateContainer>
+      </div>
     </main>
   )
 }

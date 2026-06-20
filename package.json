@@ -3,7 +3,8 @@
   "private": true,
   "version": "0.1.0",
   "devDependencies": {
-    "@playwright/test": "^1.55.0"
+    "@playwright/test": "^1.55.0",
+    "@tailwindcss/vite": "^4.2.1"
   },
   "scripts": {
     "test:ui": "playwright test"

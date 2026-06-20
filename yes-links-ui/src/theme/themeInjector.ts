@@ -1,6 +1,10 @@
 /**
  * Injects granular theme tokens into the target element as CSS variables.
  * Designed for symmetry, minimalism, and extensible presets.
+ *
+ * All custom properties use the `--yl-` namespace (yl = yes-links) to avoid
+ * collision with `@yes/ui` tokens which use sub-namespaces like
+ * `--yes-color-*`, `--yes-font-*`, etc. (those belong to @yes/ui).
  */
 export const injectTheme = (theme: any, target?: HTMLElement | null) => {
   if (!theme) return
@@ -18,42 +22,42 @@ export const injectTheme = (theme: any, target?: HTMLElement | null) => {
   // 1. Core Colors Mapping (Tailwind 4 Bridge)
   if (theme.colors) {
     const c = theme.colors
-    if (c.primary) setVar('--yes-primary', c.primary)
-    if (c.primaryForeground) setVar('--yes-primary-foreground', c.primaryForeground)
-    if (c.secondary) setVar('--yes-secondary', c.secondary)
-    if (c.secondaryForeground) setVar('--yes-secondary-foreground', c.secondaryForeground)
+    if (c.primary) setVar('--yl-primary', c.primary)
+    if (c.primaryForeground) setVar('--yl-primary-foreground', c.primaryForeground)
+    if (c.secondary) setVar('--yl-secondary', c.secondary)
+    if (c.secondaryForeground) setVar('--yl-secondary-foreground', c.secondaryForeground)
     if (c.background) {
       setVar('--background', c.background)
-      setVar('--yes-background', c.background)
+      setVar('--yl-background', c.background)
     }
     if (c.foreground) {
       setVar('--foreground', c.foreground)
-      setVar('--yes-foreground', c.foreground)
+      setVar('--yl-foreground', c.foreground)
     }
-    if (c.muted) setVar('--yes-muted', c.muted)
-    if (c.mutedForeground) setVar('--yes-muted-foreground', c.mutedForeground)
-    if (c.accent) setVar('--yes-accent', c.accent)
-    if (c.accentForeground) setVar('--yes-accent-foreground', c.accentForeground)
-    if (c.destructive) setVar('--yes-destructive', c.destructive)
-    if (c.warning) setVar('--yes-warning', c.warning)
-    if (c.info) setVar('--yes-info', c.info)
-    if (c.border) setVar('--yes-border', c.border)
+    if (c.muted) setVar('--yl-muted', c.muted)
+    if (c.mutedForeground) setVar('--yl-muted-foreground', c.mutedForeground)
+    if (c.accent) setVar('--yl-accent', c.accent)
+    if (c.accentForeground) setVar('--yl-accent-foreground', c.accentForeground)
+    if (c.destructive) setVar('--yl-destructive', c.destructive)
+    if (c.warning) setVar('--yl-warning', c.warning)
+    if (c.info) setVar('--yl-info', c.info)
+    if (c.border) setVar('--yl-border', c.border)
   }
 
   // 2. Geometry & Spacing (Symmetry Rule)
-  if (theme.radius) setVar('--yes-radius', theme.radius)
-  
+  if (theme.radius) setVar('--yl-radius', theme.radius)
+
   if (theme.spacing) {
     const s = theme.spacing
-    if (s.unit) setVar('--yes-spacing-unit', s.unit)
-    if (s.container) setVar('--yes-spacing-container', s.container)
+    if (s.unit) setVar('--yl-spacing-unit', s.unit)
+    if (s.container) setVar('--yl-spacing-container', s.container)
   }
 
   // 3. Typography (Corporate Feel)
   if (theme.typography) {
     const t = theme.typography
-    if (t.sans) setVar('--font-yes-sans', t.sans)
-    if (t.baseSize) setVar('--yes-font-size-base', t.baseSize)
-    if (t.headingWeight) setVar('--yes-font-weight-bold', t.headingWeight)
+    if (t.sans) setVar('--font-yl-sans', t.sans)
+    if (t.baseSize) setVar('--yl-font-size-base', t.baseSize)
+    if (t.headingWeight) setVar('--yl-font-weight-bold', t.headingWeight)
   }
 }

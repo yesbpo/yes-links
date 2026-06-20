@@ -33,6 +33,6 @@ describe('YesLinksProvider (SDK Handshake)', () => {
     const root = container.firstChild as HTMLElement
     expect(root.className).toContain('yes-link-root')
     // Check if the CSS variable was injected into the root element
-    expect(root.style.getPropertyValue('--yes-primary')).toBe('#ff0000')
+    expect(root.style.getPropertyValue('--yl-primary')).toBe('#ff0000')
   })
 })

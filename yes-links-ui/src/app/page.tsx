@@ -24,8 +24,7 @@ import {
   ShieldCheck
 } from 'lucide-react'
 
-// Primitiva UI
-import { CorporateContainer } from '@/components/ui/CorporateContainer'
+// CorporateContainer removed — use plain div layout
 
 export default function Dashboard() {
   const { isReady, token } = useHandshake()
@@ -120,7 +119,7 @@ export default function Dashboard() {
     <main className="yes-link-root min-h-screen bg-muted/30 py-12 px-6">
       <Toaster position="top-right" richColors />
       
-      <CorporateContainer className="space-y-12">
+      <div className="mx-auto w-full max-w-6xl space-y-12">
         {/* Header Corporativo Minimalista */}
         <header className="flex items-center justify-between border-b border-muted pb-8">
           <div className="flex items-center space-x-4">
@@ -190,7 +189,7 @@ export default function Dashboard() {
             />
           </div>
         </section>
-      </CorporateContainer>
+      </div>
 
       {/* Footer Minimalista */}
       <footer className="mt-12 text-center">

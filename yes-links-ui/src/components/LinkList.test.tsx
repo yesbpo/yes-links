@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import { LinkList } from './LinkList'
 
@@ -34,15 +34,22 @@ describe('LinkList (State Machine & Tokens)', () => {
     render(<LinkList state="success" links={mockLinks} onEdit={onEdit} onDelete={onDelete} />)
     
     expect(screen.getByText('abc12')).toBeDefined()
-    
+
+    // Open ActionMenu to expose edit/delete items
+    const menuTrigger = screen.getByRole('button', { name: /más acciones/i })
+    fireEvent.click(menuTrigger)
+
     // Check Edit Action
-    const editButton = screen.getByRole('button', { name: /editar/i })
-    editButton.click()
+    const editButton = screen.getByRole('menuitem', { name: /editar/i })
+    fireEvent.click(editButton)
     expect(onEdit).toHaveBeenCalledWith(mockLinks[0])
 
+    // Re-open menu for delete
+    fireEvent.click(menuTrigger)
+
     // Check Delete Action
-    const deleteButton = screen.getByRole('button', { name: /eliminar/i })
-    deleteButton.click()
+    const deleteButton = screen.getByRole('menuitem', { name: /eliminar/i })
+    fireEvent.click(deleteButton)
     expect(onDelete).toHaveBeenCalledWith('1')
   })
 })

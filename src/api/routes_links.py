@@ -16,7 +16,7 @@ from src.services.analytics_service import AnalyticsService
 from src.services.click_ingest_service import ClickIngestService
 from src.services.events import emit_event
 from src.services.link_resolver_service import LinkResolverService
-from src.services.link_service import LinkService
+from src.services.link_service import CustomCodeConflictError, LinkService
 
 router = APIRouter(tags=["links"])
 
@@ -45,13 +45,17 @@ def create_link(
     db: Session = Depends(get_db),
     service: LinkService = Depends(get_link_service),
 ):
-    link = service.create(
-        db,
-        target_url=payload.target_url,
-        campaign=payload.campaign,
-        tags=payload.tags,
-        created_by="api",
-    )
+    try:
+        link = service.create(
+            db,
+            target_url=payload.target_url,
+            custom_code=payload.custom_code,
+            campaign=payload.campaign,
+            tags=payload.tags,
+            created_by="api",
+        )
+    except CustomCodeConflictError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     emit_event(
         request.app.state.logger,
@@ -149,7 +153,7 @@ def get_stats(id: str, db: Session = Depends(get_db)):
 
 @router.get(
     "/{short_code}",
-    status_code=status.HTTP_302_FOUND,
+    status_code=status.HTTP_303_SEE_OTHER,
     responses={404: {"description": "Short code not found"}},
 )
 def redirect(
@@ -185,7 +189,7 @@ def redirect(
         request=request,
     )
 
-    return RedirectResponse(url=link.target_url, status_code=status.HTTP_302_FOUND)
+    return RedirectResponse(url=link.target_url, status_code=status.HTTP_303_SEE_OTHER)
 
 
 def _process_click_background(db: Session, link, request: Request):

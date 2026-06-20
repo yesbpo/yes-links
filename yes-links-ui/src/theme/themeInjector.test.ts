@@ -19,9 +19,9 @@ describe('Theme Injector (Zero Hardcoding Rule)', () => {
 
     injectTheme(mockTheme, target)
 
-    expect(target.style.getPropertyValue('--yes-primary')).toBe('#ff0000')
+    expect(target.style.getPropertyValue('--yl-primary')).toBe('#ff0000')
     expect(target.style.getPropertyValue('--background')).toBe('#000000')
-    expect(target.style.getPropertyValue('--yes-radius')).toBe('20px')
+    expect(target.style.getPropertyValue('--yl-radius')).toBe('20px')
   })
 
   it('should use a safe fallback target when none is provided', () => {
@@ -33,6 +33,6 @@ describe('Theme Injector (Zero Hardcoding Rule)', () => {
 
     injectTheme(mockTheme)
 
-    expect(document.documentElement.style.getPropertyValue('--yes-primary')).toBe('#00ff00')
+    expect(document.documentElement.style.getPropertyValue('--yl-primary')).toBe('#00ff00')
   })
 })

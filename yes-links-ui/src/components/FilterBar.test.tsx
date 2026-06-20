@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { FilterBar } from './FilterBar';
 
@@ -67,7 +67,7 @@ describe('FilterBar', () => {
   it('switches view mode', () => {
     render(<FilterBar {...mockProps} />);
     
-    const gridButton = screen.getByLabelText(/Grid view/i);
+    const gridButton = screen.getByLabelText(/Vista de cuadrícula/i);
     fireEvent.click(gridButton);
     
     expect(mockProps.onViewModeChange).toHaveBeenCalledWith('grid');

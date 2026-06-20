@@ -63,7 +63,7 @@ describe('RemediationToast', () => {
       />
     );
 
-    const closeButton = screen.getByRole('button', { name: /dismiss/i });
+    const closeButton = screen.getByRole('button', { name: /cerrar notificación/i });
     fireEvent.click(closeButton);
     expect(onDismiss).toHaveBeenCalled();
   });
